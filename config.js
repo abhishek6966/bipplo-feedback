@@ -6,4 +6,3 @@ window.BIPPLO_FEEDBACK_CONFIG = Object.freeze({
   googleAppsScriptUrl: "https://script.google.com/macros/s/AKfycbw0AyLrCxykkpDv-0QTRz2rOcfANBi17h0uPA2U4jVmXzhM0CRVyXLwlzt95rNOMeKq/exec",
   productWebsite: "https://bipplo.com"
 });
-

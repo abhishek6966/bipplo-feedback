@@ -12,6 +12,32 @@
   const comment = document.getElementById('comment');
   const skip = document.getElementById('skip');
   let pending = null;
+  const CONFIRMATION_TIMEOUT_MS = 35000;
+  const STATUS_POLL_INTERVAL_MS = 2500;
+  // Google Apps Script serves cross-origin status replies as JSONP. Only the
+  // server-issued, unpredictable request ID is allowed to confirm a save.
+  window.bipploFeedbackStatus = (result) => {
+    if (!pending || !result || result.requestId !== pending.requestId) return;
+    if (result.saved === true) {
+      finish();
+      showThanks(true);
+    }
+  };
+  const checkStatus = () => {
+    if (!pending) return;
+    const script = document.createElement('script');
+    const uri = new URL(endpoint);
+    uri.searchParams.set('status', pending.requestId);
+    uri.searchParams.set('callback', 'bipploFeedbackStatus');
+    uri.searchParams.set('_', String(Date.now()));
+    script.src = uri.toString();
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.onload = () => script.remove();
+    script.onerror = () => script.remove();
+    document.head.appendChild(script);
+    pending.scripts.push(script);
+  };
 
   const hasFeedback = () => checkboxList.some(c => c.checked) || comment.value.trim().length > 0;
   const update = () => {
@@ -31,6 +57,8 @@
   const finish = () => {
     if (!pending) return;
     clearTimeout(pending.timeout);
+    clearInterval(pending.pollInterval);
+    pending.scripts.forEach(script => script.remove());
     pending.iframe.remove();
     pending.form.remove();
     pending = null;
@@ -56,7 +84,7 @@
     const ok = data.ok === true;
     finish();
     if (ok) showThanks(true);
-    else status.textContent = 'Google could not save your feedback. Please try again later.';
+    else status.textContent = 'Google reported a submission issue. Please check the feedback sheet before retrying.';
   });
   checkboxList.forEach(c => c.addEventListener('change', update));
   comment.addEventListener('input', update);
@@ -98,12 +126,13 @@
     status.textContent = 'Submitting to Google Forms…';
     submit.textContent = 'Sending…';
     pending = {
-      requestId, iframe: frame, form: relay,
+      requestId, iframe: frame, form: relay, scripts: [], pollInterval: null,
       timeout: setTimeout(() => {
         finish();
-        status.textContent = 'We could not confirm your submission. Please check your connection and try again.';
-      }, 18000)
+        status.textContent = 'We could not verify that Google saved your feedback. Please check the feedback sheet before retrying.';
+      }, CONFIRMATION_TIMEOUT_MS)
     };
+    pending.pollInterval = setInterval(checkStatus, STATUS_POLL_INTERVAL_MS);
     update();
     relay.submit(); // Regular browser POST avoids unsupported cross-origin fetch/CORS workarounds.
   });
