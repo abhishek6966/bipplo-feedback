@@ -1,8 +1,8 @@
-/* Bipplo uninstall survey configuration.
-  Create a form at https://formspree.io/ then replace REPLACE_WITH_YOUR_FORM_ID.
-  Publish this folder separately as a static GitHub Pages website.
-  Do not place API secrets or private GitHub source code here. */
+/* Bipplo v1.0.0 uninstall feedback — Google Apps Script / Google Forms.
+   Paste the deployment's public /exec URL after following SETUP-GUIDE.md.
+   The response destination (private Google Form + Google Sheet) is configured
+   server-side in Apps Script; do not put private spreadsheet IDs or secrets here. */
 window.BIPPLO_FEEDBACK_CONFIG = Object.freeze({
-  formspreeEndpoint: "https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID",
+  googleAppsScriptUrl: "REPLACE_WITH_YOUR_DEPLOYED_APPS_SCRIPT_EXEC_URL",
   productWebsite: "https://bipplo.com"
 });
