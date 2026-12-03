@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Help us improve Bipplo</title>
+  <meta name="description" content="Share optional feedback about your experience with Bipplo, the job application copilot.">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script src="./survey.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <a class="brand" href="https://bipplo.com" aria-label="Bipplo homepage"><img src="./assets/bipplo-logo.webp" alt="Bipplo" width="126" height="54"></a>
+    <a class="reinstall" id="reinstall" href="https://bipplo.com" rel="noopener noreferrer">Visit Bipplo <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="layout">
+    <section class="hero" aria-label="About Bipplo">
+      <div class="hero-image" role="img" aria-label="Illustration of job application cards, search, and a checked resume"></div>
+      <div class="hero-body">
+        <div class="eyebrow"><span aria-hidden="true">✦</span> YOUR APPLICATION COPILOT</div>
+        <h1>Thanks for trying<br><span>Bipplo.</span></h1>
+        <p>Every thoughtful suggestion helps us build a simpler, more reliable application experience.</p>
+        <div class="value-note"><span class="note-icon" aria-hidden="true">✓</span><span>Autofill, profile tools, job discovery, and application tracking—all designed to make applying easier.</span></div>
+        <img class="mascot" src="./assets/bipplo-mascot.webp" alt="Bipplo mascot">
+      </div>
+    </section>
+    <section class="survey" aria-labelledby="survey-title">
+      <div class="survey-top"><span class="eyebrow">A QUICK QUESTION</span><h2 id="survey-title">Help us improve</h2><p>What made you decide to uninstall Bipplo? Select all that apply.</p></div>
+      <form id="feedback-form" novalidate>
+        <fieldset class="choices"><legend class="sr-only">Reasons for uninstalling</legend>
+          <label class="choice"><input type="checkbox" name="reason" value="privacy"><span>Privacy or data concerns</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="unsupported_portal"><span>Autofill didn't support the job site I used</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="autofill_issue"><span>Autofill didn't work as expected</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="too_intrusive"><span>The sidebar or popups appeared too often</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="job_relevance"><span>Jobs didn't match my preferences</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="tracker_issue"><span>Applications weren't tracked correctly</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="performance"><span>Slow performance or technical problems</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="difficult_to_use"><span>Features were difficult to use</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="no_longer_needed"><span>Found a job or stopped job searching</span></label>
+          <label class="choice"><input type="checkbox" name="reason" value="other"><span>Other reason</span></label>
+        </fieldset>
+        <div class="comment-head"><label for="comment">Anything else you'd like us to know?</label><span>Optional</span></div>
+        <textarea id="comment" name="comment" rows="4" maxlength="1000" placeholder="Tell us what we can improve, or which job site caused trouble..."></textarea>
+        <p class="privacy">Your response is optional. Only the reasons and comments you submit are sent to our form provider. Bipplo does not add your name, résumé, or browsing history. The provider may process technical submission metadata. Please don't include personal information. <a href="https://bipplo.com/privacy" rel="noopener noreferrer">Privacy policy</a></p>
+        <div class="trap" aria-hidden="true"><label>Website<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <button id="submit" class="submit" type="submit" disabled>Send feedback <span aria-hidden="true">→</span></button>
+        <button id="skip" class="skip" type="button">No thanks</button>
+      </form>
+      <div id="thanks" class="thanks" hidden aria-live="polite">
+        <div class="thanks-icon" aria-hidden="true">✓</div>
+        <h2>Thank you for your feedback.</h2>
+        <p>Your response helps us improve the Bipplo experience. We appreciate the time you took to share it.</p>
+        <a href="https://bipplo.com" rel="noopener noreferrer">Back to Bipplo →</a>
+      </div>
+    </section>
+  </main>
+  <footer>© Bipplo · Your job application copilot · <a href="https://bipplo.com">bipplo.com</a></footer>
+</body>
+</html>
