@@ -3,6 +3,7 @@
    The response destination (private Google Form + Google Sheet) is configured
    server-side in Apps Script; do not put private spreadsheet IDs or secrets here. */
 window.BIPPLO_FEEDBACK_CONFIG = Object.freeze({
-  googleAppsScriptUrl: "https://script.google.com/macros/s/AKfycbyC9RZWWM1wsUiKFDVQAyOObjlnayAflTYjCPfE0_PYo9EHXm5RjaNS_VxqB8P1OnPX/exec",
+  googleAppsScriptUrl: "https://script.google.com/macros/s/AKfycbw0AyLrCxykkpDv-0QTRz2rOcfANBi17h0uPA2U4jVmXzhM0CRVyXLwlzt95rNOMeKq/exec",
   productWebsite: "https://bipplo.com"
 });
+
